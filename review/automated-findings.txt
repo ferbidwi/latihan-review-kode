@@ -1,0 +1,221 @@
+
+D:\Standarisasi Coding Minggu 9\Minggu 14\latihan-review-kode\src\authService.js
+   1:24   error    Strings must use singlequote              quotes
+   1:33   error    Missing semicolon                         semi
+   3:1    error    Unexpected var, use let or const instead  no-var
+   3:22   error    Strings must use singlequote              quotes
+   3:52   error    Missing semicolon                         semi
+   5:27   warning  Identifier name 'u' is too short (< 2)    id-length
+   6:3    warning  Unexpected console statement              no-console
+   6:15   error    Strings must use singlequote              quotes
+   6:40   error    Missing semicolon                         semi
+   8:44   error    Strings must use singlequote              quotes
+   8:67   error    Missing semicolon                         semi
+  11:3    error    Unexpected var, use let or const instead  no-var
+  11:19   error    Missing semicolon                         semi
+  12:8    error    Unexpected var, use let or const instead  no-var
+  13:27   error    Expected '===' and instead saw '=='       eqeqeq
+  14:23   error    Missing semicolon                         semi
+  15:12   error    Missing semicolon                         semi
+  20:44   error    Strings must use singlequote              quotes
+  20:62   error    Missing semicolon                         semi
+  23:20   error    Expected '===' and instead saw '=='       eqeqeq
+  24:44   error    Strings must use singlequote              quotes
+  24:65   error    Missing semicolon                         semi
+  27:3    error    Unexpected var, use let or const instead  no-var
+  27:7    warning  Identifier name 'h' is too short (< 2)    id-length
+  27:29   error    Strings must use singlequote              quotes
+  27:73   error    Strings must use singlequote              quotes
+  27:79   error    Missing semicolon                         semi
+  28:26   error    Expected '!==' and instead saw '!='       eqeqeq
+  29:44   error    Strings must use singlequote              quotes
+  29:62   error    Missing semicolon                         semi
+  32:3    error    Unexpected var, use let or const instead  no-var
+  32:31   error    Strings must use singlequote              quotes
+  32:81   error    Strings must use singlequote              quotes
+  32:106  error    Strings must use singlequote              quotes
+  32:112  error    Missing semicolon                         semi
+  36:29   error    Strings must use singlequote              quotes
+  37:4    error    Missing semicolon                         semi
+  41:28   error    Strings must use singlequote              quotes
+  41:72   error    Strings must use singlequote              quotes
+  41:78   error    Missing semicolon                         semi
+  45:28   error    Expected { after 'if' condition           curly
+  45:40   error    Missing semicolon                         semi
+  46:17   error    Expected '===' and instead saw '=='       eqeqeq
+  46:20   error    Strings must use singlequote              quotes
+  46:29   error    Expected { after 'if' condition           curly
+  46:40   error    Missing semicolon                         semi
+  47:20   error    Expected '===' and instead saw '=='       eqeqeq
+  47:35   error    Missing semicolon                         semi
+  50:71   error    Missing semicolon                         semi
+
+D:\Standarisasi Coding Minggu 9\Minggu 14\latihan-review-kode\src\invoiceReport.js
+   2:41  error    Expected '===' and instead saw '=='       eqeqeq
+   3:12  error    Strings must use singlequote              quotes
+   3:22  error    Missing semicolon                         semi
+   6:3   error    Unexpected var, use let or const instead  no-var
+   6:17  error    Missing semicolon                         semi
+   7:3   error    Unexpected var, use let or const instead  no-var
+   7:7   warning  Identifier name 't' is too short (< 2)    id-length
+   7:12  error    Missing semicolon                         semi
+   8:8   error    Unexpected var, use let or const instead  no-var
+   9:5   error    Unexpected var, use let or const instead  no-var
+   9:9   warning  Identifier name 'x' is too short (< 2)    id-length
+   9:19  error    Missing semicolon                         semi
+  10:5   error    Unexpected var, use let or const instead  no-var
+  10:30  error    Missing semicolon                         semi
+  11:16  error    Missing semicolon                         semi
+  12:5   error    Unexpected var, use let or const instead  no-var
+  12:16  error    Strings must use singlequote              quotes
+  12:59  error    Strings must use singlequote              quotes
+  12:67  error    Missing semicolon                         semi
+  13:5   error    Unexpected var, use let or const instead  no-var
+  13:16  error    Strings must use singlequote              quotes
+  13:55  error    Strings must use singlequote              quotes
+  13:63  error    Missing semicolon                         semi
+  14:26  error    Strings must use singlequote              quotes
+  14:42  error    Strings must use singlequote              quotes
+  14:57  error    Strings must use singlequote              quotes
+  14:72  error    Strings must use singlequote              quotes
+  14:85  error    Missing semicolon                         semi
+  17:3   error    Unexpected var, use let or const instead  no-var
+  17:17  warning  No magic number: 0.11                     no-magic-numbers
+  17:21  error    Missing semicolon                         semi
+  18:3   error    Unexpected var, use let or const instead  no-var
+  18:27  error    Missing semicolon                         semi
+  19:3   error    Unexpected var, use let or const instead  no-var
+  19:16  error    Strings must use singlequote              quotes
+  19:53  error    Strings must use singlequote              quotes
+  19:61  error    Missing semicolon                         semi
+  20:3   error    Unexpected var, use let or const instead  no-var
+  20:16  error    Strings must use singlequote              quotes
+  20:55  error    Strings must use singlequote              quotes
+  20:63  error    Missing semicolon                         semi
+  21:3   error    Unexpected var, use let or const instead  no-var
+  21:16  error    Strings must use singlequote              quotes
+  21:62  error    Strings must use singlequote              quotes
+  21:70  error    Missing semicolon                         semi
+  23:3   error    Unexpected var, use let or const instead  no-var
+  23:16  error    Strings must use singlequote              quotes
+  23:46  error    Strings must use singlequote              quotes
+  23:54  error    Missing semicolon                         semi
+  24:24  error    Missing semicolon                         semi
+  25:14  error    Strings must use singlequote              quotes
+  25:36  error    Missing semicolon                         semi
+  26:14  error    Strings must use singlequote              quotes
+  26:37  error    Missing semicolon                         semi
+  27:14  error    Strings must use singlequote              quotes
+  27:33  error    Missing semicolon                         semi
+  29:21  error    Strings must use singlequote              quotes
+  29:26  error    Missing semicolon                         semi
+  33:3   error    Unexpected var, use let or const instead  no-var
+  33:26  error    Missing semicolon                         semi
+  34:3   error    Unexpected var, use let or const instead  no-var
+  34:15  error    Strings must use singlequote              quotes
+  34:56  error    Strings must use singlequote              quotes
+  34:64  error    Missing semicolon                         semi
+  35:3   error    Unexpected var, use let or const instead  no-var
+  35:15  error    Strings must use singlequote              quotes
+  35:56  error    Strings must use singlequote              quotes
+  35:64  error    Missing semicolon                         semi
+  36:21  error    Strings must use singlequote              quotes
+  36:34  error    Strings must use singlequote              quotes
+  36:51  error    Strings must use singlequote              quotes
+  36:66  error    Missing semicolon                         semi
+  39:65  error    Missing semicolon                         semi
+
+D:\Standarisasi Coding Minggu 9\Minggu 14\latihan-review-kode\src\orderProcessor.js
+   2:1   warning  Function 'processOrder' has too many lines (54). Maximum allowed is 50  max-lines-per-function
+   2:23  warning  Identifier name 'o' is too short (< 2)                                  id-length
+   2:26  warning  Identifier name 'c' is too short (< 2)                                  id-length
+   3:3   warning  Unexpected console statement                                            no-console
+   3:15  error    Strings must use singlequote                                            quotes
+   3:37  error    Missing semicolon                                                       semi
+   4:3   error    Unexpected var, use let or const instead                                no-var
+   4:19  error    Missing semicolon                                                       semi
+   5:55  error    Expected '===' and instead saw '=='                                     eqeqeq
+   6:32  error    Strings must use singlequote                                            quotes
+   6:47  error    Missing semicolon                                                       semi
+   9:8   error    Unexpected var, use let or const instead                                no-var
+  10:5   error    Unexpected var, use let or const instead                                no-var
+  10:24  error    Missing semicolon                                                       semi
+  11:32  error    Expected '!==' and instead saw '!='                                     eqeqeq
+  11:35  error    Strings must use singlequote                                            quotes
+  12:34  error    Strings must use singlequote                                            quotes
+  12:50  error    Missing semicolon                                                       semi
+  14:44  error    Missing semicolon                                                       semi
+  17:3   error    Unexpected var, use let or const instead                                no-var
+  17:19  error    Missing semicolon                                                       semi
+  18:14  error    Expected '===' and instead saw '=='                                     eqeqeq
+  18:17  error    Strings must use singlequote                                            quotes
+  19:27  warning  No magic number: 0.1                                                    no-magic-numbers
+  19:30  error    Missing semicolon                                                       semi
+  20:21  error    Expected '===' and instead saw '=='                                     eqeqeq
+  20:24  error    Strings must use singlequote                                            quotes
+  21:27  warning  No magic number: 0.2                                                    no-magic-numbers
+  21:30  error    Missing semicolon                                                       semi
+  22:21  error    Expected '===' and instead saw '=='                                     eqeqeq
+  22:24  error    Strings must use singlequote                                            quotes
+  22:49  warning  No magic number: 200000                                                 no-magic-numbers
+  23:27  warning  No magic number: 0.3                                                    no-magic-numbers
+  23:30  error    Missing semicolon                                                       semi
+  24:26  error    Expected '===' and instead saw '=='                                     eqeqeq
+  24:29  error    Strings must use singlequote                                            quotes
+  25:27  warning  No magic number: 0.05                                                   no-magic-numbers
+  25:31  error    Missing semicolon                                                       semi
+  26:26  error    Expected '===' and instead saw '=='                                     eqeqeq
+  26:29  error    Strings must use singlequote                                            quotes
+  27:27  warning  No magic number: 0.08                                                   no-magic-numbers
+  27:31  error    Missing semicolon                                                       semi
+  30:3   error    Unexpected var, use let or const instead                                no-var
+  30:42  error    Missing semicolon                                                       semi
+  31:3   error    Unexpected var, use let or const instead                                no-var
+  31:29  warning  No magic number: 0.11                                                   no-magic-numbers
+  31:33  error    Missing semicolon                                                       semi
+  32:3   error    Unexpected var, use let or const instead                                no-var
+  32:23  error    Missing semicolon                                                       semi
+  33:24  warning  No magic number: 50000                                                  no-magic-numbers
+  34:17  error    Missing semicolon                                                       semi
+  37:3   error    Unexpected var, use let or const instead                                no-var
+  37:62  error    Missing semicolon                                                       semi
+  38:3   error    Unexpected var, use let or const instead                                no-var
+  38:15  error    Strings must use singlequote                                            quotes
+  38:24  error    Missing semicolon                                                       semi
+  39:21  warning  No magic number: 250000                                                 no-magic-numbers
+  40:13  error    Strings must use singlequote                                            quotes
+  40:24  error    Missing semicolon                                                       semi
+  41:28  warning  No magic number: 150000                                                 no-magic-numbers
+  42:13  error    Strings must use singlequote                                            quotes
+  42:20  error    Missing semicolon                                                       semi
+  45:3   error    Unexpected var, use let or const instead                                no-var
+  45:17  error    Strings must use singlequote                                            quotes
+  45:47  error    Missing semicolon                                                       semi
+  47:25  error    Strings must use singlequote                                            quotes
+  47:41  error    Strings must use singlequote                                            quotes
+  47:44  error    Missing semicolon                                                       semi
+  50:3   warning  Unexpected console statement                                            no-console
+  50:15  error    Strings must use singlequote                                            quotes
+  50:32  error    Missing semicolon                                                       semi
+  60:4   error    Missing semicolon                                                       semi
+  63:34  warning  Identifier name 'c' is too short (< 2)                                  id-length
+  64:3   error    Unexpected var, use let or const instead                                no-var
+  64:15  error    Missing semicolon                                                       semi
+  65:8   error    Unexpected var, use let or const instead                                no-var
+  65:12  warning  Identifier name 'k' is too short (< 2)                                  id-length
+  66:55  error    Missing semicolon                                                       semi
+  68:13  error    Missing semicolon                                                       semi
+  71:53  error    Missing semicolon                                                       semi
+
+D:\Standarisasi Coding Minggu 9\Minggu 14\latihan-review-kode\tests\app.test.js
+  13:31  warning  No magic number: 60000  no-magic-numbers
+  14:31  warning  No magic number: 6000   no-magic-numbers
+  16:26  warning  No magic number: 5940   no-magic-numbers
+  17:28  warning  No magic number: 59940  no-magic-numbers
+  28:38  warning  No magic number: 75000  no-magic-numbers
+  56:47  warning  No magic number: 2      no-magic-numbers
+  56:50  warning  No magic number: 50000  no-magic-numbers
+
+✖ 209 problems (179 errors, 30 warnings)
+  167 errors and 0 warnings potentially fixable with the `--fix` option.
+
