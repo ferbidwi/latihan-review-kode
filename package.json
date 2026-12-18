@@ -1,0 +1,18 @@
+{
+  "name": "latihan-review-kode",
+  "version": "1.0.0",
+  "description": "Proyek latihan pair review & self-review refactoring (Pertemuan 14 Standarisasi Coding)",
+  "main": "src/orderProcessor.js",
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint . --ext .js,.jsx",
+    "format:check": "prettier --check ."
+  },
+  "author": "Febri Dwi Hardiyono",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.2.5"
+  }
+}
