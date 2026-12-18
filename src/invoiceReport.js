@@ -1,39 +1,65 @@
-function generateInvoiceSummary(arr, cust) {
-  if (!Array.isArray(arr) || arr.length == 0) {
-    return "No items"
-  }
+const TAX_RATE = 0.11;
+const TAX_PERCENT_LABEL = 11;
+const CURRENCY_PREFIX = 'Rp ';
+const LOCALE_ID = 'id-ID';
 
-  var lines = []
-  var t = 0
-  for (var i = 0; i < arr.length; i++) {
-    var x = arr[i]
-    var sub = x.price * x.qty
-    t = t + sub
-    var pStr = "Rp " + Math.round(x.price).toLocaleString("id-ID")
-    var sStr = "Rp " + Math.round(sub).toLocaleString("id-ID")
-    lines.push((i + 1) + ". " + x.name + " x" + x.qty + " @ " + pStr + " = " + sStr)
-  }
-
-  var tax = t * 0.11
-  var finalTotal = t + tax
-  var subStr = "Rp " + Math.round(t).toLocaleString("id-ID")
-  var taxStr = "Rp " + Math.round(tax).toLocaleString("id-ID")
-  var totStr = "Rp " + Math.round(finalTotal).toLocaleString("id-ID")
-
-  var header = "INVOICE - " + (cust ? cust : "Guest")
-  lines.unshift(header)
-  lines.push("Subtotal: " + subStr)
-  lines.push("Tax (11%): " + taxStr)
-  lines.push("Total: " + totStr)
-
-  return lines.join("\n")
+/**
+ * Format numeric amount into Indonesian Rupiah display string.
+ * @param {number} amount - Monetary value to format.
+ * @returns {string} Formatted currency string.
+ */
+function formatRupiah(amount) {
+  const safeValue = Number.isFinite(amount) ? Math.round(amount) : 0;
+  return `${CURRENCY_PREFIX}${safeValue.toLocaleString(LOCALE_ID)}`;
 }
 
+/**
+ * Generate a multiline invoice summary with subtotal, tax, and grand total.
+ * @param {Array<{name: string, price: number, qty: number}>} items - Line items.
+ * @param {string} [customerName] - Customer name shown in header.
+ * @returns {string} Formatted text invoice.
+ */
+function generateInvoiceSummary(items, customerName) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return 'No items';
+  }
+
+  let subtotal = 0;
+  const lines = items.map((item, idx) => {
+    const lineTotal = item.price * item.qty;
+    subtotal += lineTotal;
+    const unitPriceText = formatRupiah(item.price);
+    const lineTotalText = formatRupiah(lineTotal);
+    return `${idx + 1}. ${item.name} x${item.qty} @ ${unitPriceText} = ${lineTotalText}`;
+  });
+
+  const tax = subtotal * TAX_RATE;
+  const finalTotal = subtotal + tax;
+  const resolvedCustomer = customerName || 'Guest';
+
+  return [
+    `INVOICE - ${resolvedCustomer}`,
+    ...lines,
+    `Subtotal: ${formatRupiah(subtotal)}`,
+    `Tax (${TAX_PERCENT_LABEL}%): ${formatRupiah(tax)}`,
+    `Total: ${formatRupiah(finalTotal)}`,
+  ].join('\n');
+}
+
+/**
+ * Format a single compact receipt line for one purchased item.
+ * @param {string} itemName - Name of the product.
+ * @param {number} qty - Quantity purchased.
+ * @param {number} price - Unit price in IDR.
+ * @returns {string} Formatted receipt line.
+ */
 function generateReceiptLine(itemName, qty, price) {
-  var total = qty * price
-  var pText = "Rp " + Math.round(price).toLocaleString("id-ID")
-  var tText = "Rp " + Math.round(total).toLocaleString("id-ID")
-  return itemName + " (" + qty + "x @ " + pText + ") => " + tText
+  const lineTotal = qty * price;
+  return `${itemName} (${qty}x @ ${formatRupiah(price)}) => ${formatRupiah(lineTotal)}`;
 }
 
-module.exports = { generateInvoiceSummary, generateReceiptLine }
+module.exports = {
+  formatRupiah,
+  generateInvoiceSummary,
+  generateReceiptLine,
+};

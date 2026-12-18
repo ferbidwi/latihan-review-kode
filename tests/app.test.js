@@ -1,37 +1,98 @@
-const { processOrder, processOrderBatch } = require('../src/orderProcessor');
-const { authenticateUser, hashPassword, canAccessResource } = require('../src/authService');
-const { generateInvoiceSummary, generateReceiptLine } = require('../src/invoiceReport');
+const { processOrder, processOrderBatch, resolvePriorityLabel } = require('../src/orderProcessor');
+const {
+  getAuthSecret,
+  authenticateUser,
+  hashPassword,
+  canAccessResource,
+} = require('../src/authService');
+const {
+  formatRupiah,
+  generateInvoiceSummary,
+  generateReceiptLine,
+} = require('../src/invoiceReport');
 
-describe('Order, Auth, and Invoice Modules', () => {
+const BOOK_PRICE = 30000;
+const BOOK_QTY = 2;
+const EXPECTED_SUBTOTAL = 60000;
+const EXPECTED_DISCOUNT = 6000;
+const EXPECTED_TAX = 5940;
+const EXPECTED_TOTAL = 59940;
+const KEYBOARD_PRICE = 250000;
+const EXPECTED_SUPER30_DISCOUNT = 75000;
+const INVOICE_PRICE = 100000;
+const MOUSE_PRICE = 50000;
+const MOUSE_QTY = 2;
+const USER_ID = 1;
+const SMALL_SHIPPING = 15000;
+const SMALL_ITEM_PRICE = 20000;
+const PRIORITY_BOUNDARY = 300000;
+const TEST_ENV_SECRET = 'ci-unit-test-hmac-secret-key';
+
+describe('orderProcessor module', () => {
   test('processOrder computes discount, tax, and free shipping cleanly', () => {
-    const res = processOrder(
-      { items: [{ name: 'Book', price: 30000, qty: 2 }] },
+    const result = processOrder(
+      { items: [{ name: 'Book', price: BOOK_PRICE, qty: BOOK_QTY }] },
       { name: 'Febri', tier: 'gold' },
       'HEMAT10'
     );
-    expect(res.ok).toBe(true);
-    expect(res.subtotal).toBe(60000);
-    expect(res.discount).toBe(6000);
-    expect(res.shipping).toBe(0);
-    expect(res.tax).toBe(5940);
-    expect(res.total).toBe(59940);
-    expect(res.priority).toBe('REGULER');
+    expect(result.ok).toBe(true);
+    expect(result.subtotal).toBe(EXPECTED_SUBTOTAL);
+    expect(result.discount).toBe(EXPECTED_DISCOUNT);
+    expect(result.shipping).toBe(0);
+    expect(result.tax).toBe(EXPECTED_TAX);
+    expect(result.total).toBe(EXPECTED_TOTAL);
+    expect(result.priority).toBe('REGULER');
   });
 
-  test('processOrderBatch processes multiple orders', () => {
+  test('processOrder applies shipping fee under threshold and rejects empty order', () => {
+    const smallOrder = processOrder(
+      { items: [{ name: 'Pen', price: SMALL_ITEM_PRICE, qty: 1 }] },
+      null
+    );
+    expect(smallOrder.ok).toBe(true);
+    expect(smallOrder.shipping).toBe(SMALL_SHIPPING);
+
+    const emptyOrder = processOrder({ items: [] }, null);
+    expect(emptyOrder.ok).toBe(false);
+    expect(emptyOrder.error).toBe('Empty order');
+  });
+
+  test('processOrderBatch and resolvePriorityLabel handle bulk orders and priority', () => {
     const results = processOrderBatch(
-      [{ items: [{ name: 'Keyboard', price: 250000, qty: 1 }], coupon: 'SUPER30' }],
+      [{ items: [{ name: 'Keyboard', price: KEYBOARD_PRICE, qty: 1 }], coupon: 'SUPER30' }],
       { name: 'Dwi', tier: 'regular' }
     );
     expect(results).toHaveLength(1);
     expect(results[0].ok).toBe(true);
-    expect(results[0].discount).toBe(75000);
+    expect(results[0].discount).toBe(EXPECTED_SUPER30_DISCOUNT);
     expect(results[0].priority).toBe('CEPAT');
+    expect(resolvePriorityLabel(PRIORITY_BOUNDARY)).toBe('PRIORITAS');
+  });
+});
+
+describe('authService module', () => {
+  beforeEach(() => {
+    process.env.AUTH_SECRET = TEST_ENV_SECRET;
   });
 
-  test('authenticateUser verifies matching hashed credentials and roles', () => {
+  afterEach(() => {
+    delete process.env.AUTH_SECRET;
+  });
+
+  test('getAuthSecret fails fast when AUTH_SECRET is missing', () => {
+    delete process.env.AUTH_SECRET;
+    expect(() => getAuthSecret()).toThrow('AUTH_SECRET environment variable is required');
+  });
+
+  test('authenticateUser verifies valid, wrong password, and suspended users', () => {
     const users = [
-      { id: 1, username: 'febri', passwordHash: hashPassword('pass123'), role: 'student', active: true },
+      {
+        id: USER_ID,
+        username: 'febri',
+        passwordHash: hashPassword('pass123'),
+        role: 'student',
+        active: true,
+      },
     ];
     const auth = authenticateUser('febri', 'pass123', users);
     expect(auth.authenticated).toBe(true);
@@ -39,13 +100,17 @@ describe('Order, Auth, and Invoice Modules', () => {
     expect(canAccessResource(auth.user, 'student')).toBe(true);
     expect(canAccessResource(auth.user, 'admin')).toBe(false);
 
-    const fail = authenticateUser('febri', 'wrong', users);
-    expect(fail.authenticated).toBe(false);
+    expect(authenticateUser('febri', 'wrong', users).authenticated).toBe(false);
+    expect(authenticateUser('missing', 'pass123', users).authenticated).toBe(false);
   });
+});
 
-  test('generateInvoiceSummary and generateReceiptLine format totals properly', () => {
+describe('invoiceReport module', () => {
+  test('formatRupiah, generateInvoiceSummary, and generateReceiptLine format cleanly', () => {
+    expect(formatRupiah(MOUSE_PRICE)).toContain('Rp ');
+
     const report = generateInvoiceSummary(
-      [{ name: 'Keyboard', price: 100000, qty: 1 }],
+      [{ name: 'Keyboard', price: INVOICE_PRICE, qty: 1 }],
       'Febri Dwi'
     );
     expect(report).toContain('INVOICE - Febri Dwi');
@@ -53,7 +118,8 @@ describe('Order, Auth, and Invoice Modules', () => {
     expect(report).toContain('Tax (11%):');
     expect(report).toContain('Total:');
 
-    const line = generateReceiptLine('Mouse', 2, 50000);
+    expect(generateInvoiceSummary([], 'Guest')).toBe('No items');
+    const line = generateReceiptLine('Mouse', MOUSE_QTY, MOUSE_PRICE);
     expect(line).toContain('Mouse (2x @');
   });
 });
